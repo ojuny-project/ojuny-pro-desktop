@@ -1,4 +1,37 @@
 { self, inputs, ... }:
+let
+  gnomeSessionOverlay = _final: prev:
+    let
+      launcher = prev.writeShellApplication {
+        name = "ojuny-pro-gnome-session";
+        runtimeInputs = [ prev.systemd ];
+        text = ''
+          systemctl --user stop graphical-session.target >/dev/null 2>&1 || true
+          systemctl --user reset-failed >/dev/null 2>&1 || true
+          exec ${prev.gnome-session}/bin/gnome-session "$@"
+        '';
+      };
+      sessions =
+        prev.runCommand "ojuny-pro-gnome-sessions-${prev.gnome-session.version}" {
+          nativeBuildInputs = [ prev.gnused ];
+        } ''
+          mkdir -p "$out/share/wayland-sessions"
+          sed \
+            -e 's|^Exec=.*|Exec=${launcher}/bin/ojuny-pro-gnome-session|' \
+            -e 's|^TryExec=.*|TryExec=${launcher}/bin/ojuny-pro-gnome-session|' \
+            ${prev.gnome-session.sessions}/share/wayland-sessions/gnome.desktop \
+            > "$out/share/wayland-sessions/gnome.desktop"
+        ''
+        // {
+          providedSessions = [ "gnome" ];
+        };
+    in
+    {
+      gnome-session = prev.gnome-session // {
+        inherit sessions;
+      };
+    };
+in
 {
   flake.modules.nixos.ojuny-pro-desktop = {
     imports = [
@@ -31,6 +64,8 @@
       config = lib.mkIf cfg.enable (
         lib.mkMerge [
           {
+            nixpkgs.overlays = [ gnomeSessionOverlay ];
+
             services.desktopManager.gnome.enable = lib.mkDefault true;
             services.displayManager.gdm.enable = cfg.gdm.enable;
             services.displayManager.defaultSession = lib.mkDefault "gnome";

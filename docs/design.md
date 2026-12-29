@@ -28,7 +28,7 @@ The result contains `dconfSettings`, `dconfLocks`, the enabled extension ids and
 
 ## NixOS module
 
-`modules/nixos.nix` is the single NixOS module. When enabled it:
+`modules/nixos.nix` is the single NixOS module. It overrides the `gnome-session.sessions` output so the GNOME session entry runs a small launcher that stops `graphical-session.target` and resets failed user units before executing `gnome-session`. This lets the GNOME session start when a previous Mango, KDE or other session left `graphical-session.target` active in the persistent per-user systemd manager. When enabled the module:
 
 - enables `services.desktopManager.gnome` and GDM with the configured Wayland setting
 - writes `programs.dconf.profiles.user.databases` with the rendered settings and allowlist locks
@@ -54,6 +54,6 @@ The runner executes `dbus-run-session`, loads the keyfile with `dconf load /`, a
 `modules/flake/checks.nix` composes the test modules:
 
 - `presets-check.nix`: each preset keyfile compiles with `dconf compile` and the preset inventory matches.
-- `modules-check.nix`: NixOS and Home Manager evaluation for every preset, plus the disabled state, including GNOME enablement, security service overrides, Google Dark scheme, and Stylix settings.
+- `modules-check.nix`: NixOS and Home Manager evaluation for every preset, plus the disabled state, including GNOME enablement, security service overrides, Google Dark scheme, Stylix settings, and the wrapped GNOME session entry.
 - `security-check.nix`: allowlist packages contain their UUID directories, preset runners are executable, Google Dark defaults are present, modules do not define accounts, and the remote access and file-sharing services are disabled.
 - `session-check.nix`: runs the `windows-like` preset runner in headless GNOME Shell mode under Xvfb and checks that the session stays alive and writes the temporary dconf database.
