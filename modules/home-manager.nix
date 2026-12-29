@@ -72,10 +72,10 @@
           }
 
           (lib.mkIf cfg.stylix.enable {
-            stylix.enable = lib.mkDefault true;
-            stylix.base16Scheme = lib.mkDefault themes.googleDarkBase16;
-            stylix.image = lib.mkDefault desktop.wallpaperFile;
-            stylix.polarity = lib.mkDefault "dark";
+            stylix.enable = lib.mkForce true;
+            stylix.base16Scheme = lib.mkForce themes.googleDarkBase16;
+            stylix.image = lib.mkForce desktop.wallpaperFile;
+            stylix.polarity = lib.mkForce "dark";
           })
         ]
       );

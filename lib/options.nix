@@ -183,7 +183,7 @@ in
       enable = mkOption {
         type = types.bool;
         default = true;
-        description = "Enable Stylix theming for the GNOME session and applications.";
+        description = "Enable Stylix theming for the GNOME session and applications with override priority over host Stylix settings.";
       };
     };
 
@@ -224,7 +224,7 @@ in
         description = "Enable screen locking.";
       };
       delay = mkOption {
-        type = types.ints.nonNegative;
+        type = types.ints.unsigned;
         default = 0;
         description = "Seconds after blanking before locking the screen.";
       };

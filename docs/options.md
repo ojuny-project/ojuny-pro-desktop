@@ -42,7 +42,7 @@ All options are under `desktop.ojuny.pro.*` and are shared by the NixOS and Home
 
 ## Stylix
 
-- `desktop.ojuny.pro.stylix.enable` (bool, default: `true`): enable Stylix theming for GNOME and applications. The modules import the Stylix NixOS and Home Manager modules and default `stylix.base16Scheme` to Google Dark, `stylix.polarity` to `dark`, and `stylix.image` to the selected wallpaper. Normal-priority `stylix.base16Scheme` or `stylix.image` settings override these defaults.
+- `desktop.ojuny.pro.stylix.enable` (bool, default: `true`): enable Stylix theming for GNOME and applications. The modules import the Stylix NixOS and Home Manager modules and force `stylix.base16Scheme` to Google Dark, `stylix.polarity` to `dark`, and `stylix.image` to the selected wallpaper, overriding host Stylix settings while enabled.
 
 ## Extensions
 

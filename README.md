@@ -60,9 +60,9 @@ Each runner creates its own dconf database from the same preset and option rende
 
 ## Stylix and Google Dark
 
-The modules import the Stylix NixOS and Home Manager modules. With `desktop.ojuny.pro.stylix.enable = true` (the default), `stylix.base16Scheme` defaults to Google Dark from `lib/themes.nix`, `stylix.polarity` defaults to `dark`, and `stylix.image` defaults to the selected Ojuny Pro wallpaper. The selected wallpaper is recolored from the copied `ojuny-desktop` source image using the active palette and the fill mapping in `lib/branding.nix`, so it follows changes to `stylix.base16Scheme`. Stylix's GNOME target applies the shell theme, and the generated dconf database sets the GNOME accent, dark color scheme, fonts, cursor, background, and lock screen settings.
+The modules import the Stylix NixOS and Home Manager modules. With `desktop.ojuny.pro.stylix.enable = true` (the default), the modules force `stylix.enable`, `stylix.base16Scheme` (Google Dark from `lib/themes.nix`), `stylix.polarity` (`dark`) and `stylix.image` (the selected Ojuny Pro wallpaper), overriding host Stylix settings while enabled. The selected wallpaper is recolored from the copied `ojuny-desktop` source image using the active palette and the fill mapping in `lib/branding.nix`, so it follows changes to `stylix.base16Scheme`. Stylix's GNOME target applies the shell theme, and the generated dconf database sets the GNOME accent, dark color scheme, fonts, cursor, background, and lock screen settings.
 
-Override `stylix.base16Scheme` or `stylix.image` with normal priority to replace the defaults. Set `desktop.ojuny.pro.stylix.enable = false` to disable Stylix while keeping the Google Dark GNOME fallback values.
+Set `desktop.ojuny.pro.stylix.enable = false` to leave the host Stylix theme in control while keeping the Google Dark GNOME fallback values.
 
 ## Limits
 

@@ -1,6 +1,13 @@
 { self, inputs, ... }:
 {
-  flake.modules.nixos.ojuny-pro-desktop =
+  flake.modules.nixos.ojuny-pro-desktop = {
+    imports = [
+      self.modules.nixos.ojuny-pro-desktop-base
+      inputs.stylix.nixosModules.stylix
+    ];
+  };
+
+  flake.modules.nixos.ojuny-pro-desktop-base =
     { config, lib, pkgs, options, ... }:
     let
       cfg = config.desktop.ojuny.pro;
@@ -19,7 +26,6 @@
     {
       imports = [
         (import ../lib/options.nix)
-        inputs.stylix.nixosModules.stylix
       ];
 
       config = lib.mkIf cfg.enable (
@@ -27,7 +33,6 @@
           {
             services.desktopManager.gnome.enable = lib.mkDefault true;
             services.displayManager.gdm.enable = cfg.gdm.enable;
-            services.displayManager.gdm.wayland = lib.mkDefault cfg.gdm.wayland;
             services.displayManager.defaultSession = lib.mkDefault "gnome";
 
             services.gnome.gnome-online-accounts.enable = false;
@@ -50,10 +55,10 @@
           }
 
           (lib.mkIf cfg.stylix.enable {
-            stylix.enable = lib.mkDefault true;
-            stylix.base16Scheme = lib.mkDefault themes.googleDarkBase16;
-            stylix.image = lib.mkDefault desktop.wallpaperFile;
-            stylix.polarity = lib.mkDefault "dark";
+            stylix.enable = lib.mkForce true;
+            stylix.base16Scheme = lib.mkForce themes.googleDarkBase16;
+            stylix.image = lib.mkForce desktop.wallpaperFile;
+            stylix.polarity = lib.mkForce "dark";
           })
         ]
       );
