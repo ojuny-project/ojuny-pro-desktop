@@ -52,6 +52,28 @@ in
           "just-perfection"
         ];
         assert presets.default.extensions == [ ];
+        assert presets.windows-like.dconf."org/gnome/shell/extensions/dash-to-panel".hide-overview-on-startup == true;
+        assert presets.macos-like.dconf."org/gnome/shell/extensions/dash-to-dock".disable-overview-on-startup == true;
+        assert (
+          let
+            defaultDesktop = desktopLib.mkWithPalette {
+              cfg = desktopLib.defaultConfig;
+              palette = themes.googleDark;
+            };
+            favoriteDesktop = desktopLib.mkWithPalette {
+              cfg = desktopLib.defaultConfig // {
+                favoriteApps = [ "firefox.desktop" "org.gnome.Nautilus.desktop" ];
+              };
+              palette = themes.googleDark;
+            };
+          in
+          !(defaultDesktop.dconfSettings."org/gnome/shell" ? favorite-apps)
+          && favoriteDesktop.dconfSettings."org/gnome/shell".favorite-apps == [
+            "firefox.desktop"
+            "org.gnome.Nautilus.desktop"
+          ]
+          && !(builtins.elem "/org/gnome/shell/favorite-apps" favoriteDesktop.dconfLocks)
+        );
         pkgs.runCommand "check-ojuny-pro-presets-inventory" { } ''
           touch $out
         '';

@@ -64,6 +64,7 @@ let
       settings = { };
     };
     defaultApps = [ ];
+    favoriteApps = [ ];
     defaultBrowser = null;
     screenLock = {
       enable = true;
@@ -185,6 +186,8 @@ let
                 enabled-extensions = stringArray extensionUuids;
                 disabled-extensions = stringArray [ ];
                 allow-extension-installation = false;
+              } // lib.optionalAttrs (cfg'.favoriteApps != [ ]) {
+                favorite-apps = stringArray cfg'.favoriteApps;
               };
             }
             // lib.optionalAttrs (cfg'.layout.workspaces.dynamic != null) {

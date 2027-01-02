@@ -211,6 +211,12 @@ in
       description = "Desktop application packages installed for the session.";
     };
 
+    favoriteApps = mkOption {
+      type = types.listOf types.str;
+      default = [ ];
+      description = "GNOME favorite desktop entry ids shown in the dock, taskbar and quick apps menu.";
+    };
+
     defaultBrowser = mkOption {
       type = types.nullOr types.package;
       default = null;

@@ -54,6 +54,7 @@ All options are under `desktop.ojuny.pro.*` and are shared by the NixOS and Home
 
 - `desktop.ojuny.pro.defaultApps` (list of package, default: `[]`): desktop application packages installed for the session.
 - `desktop.ojuny.pro.defaultBrowser` (null or package, default: `null`): browser package installed for the session.
+- `desktop.ojuny.pro.favoriteApps` (list of string, default: `[]`): GNOME favorite desktop entry ids shown in the dock, taskbar and quick apps menu. The `org/gnome/shell` `favorite-apps` key is rendered only when the list is not empty; when it is empty, GNOME's default favorites are left untouched.
 
 ## Screen and accessibility
 

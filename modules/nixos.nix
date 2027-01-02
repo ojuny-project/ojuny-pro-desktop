@@ -75,6 +75,8 @@ in
             services.gnome.gnome-user-share.enable = false;
             services.gnome.gnome-browser-connector.enable = false;
 
+            environment.gnome.excludePackages = [ pkgs.gnome-tour ];
+
             programs.dconf.enable = lib.mkDefault true;
             programs.dconf.profiles.user.databases = [
               {

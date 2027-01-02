@@ -138,5 +138,21 @@ in
         hmEnable = hmDisabled.desktop.ojuny.pro.enable;
         hmDconfShell = hmDisabled.dconf.settings ? "org/gnome/shell";
       };
+
+      favorite-apps =
+        let
+          c = nixosFor "default";
+          hm = hmFor "default";
+          nixosShell = builtins.head c.programs.dconf.profiles.user.databases;
+          hmShell = hm.dconf.settings."org/gnome/shell";
+        in
+        assert c.desktop.ojuny.pro.favoriteApps == [ ];
+        assert hm.desktop.ojuny.pro.favoriteApps == [ ];
+        assert !(nixosShell.settings."org/gnome/shell" ? favorite-apps);
+        assert !(hmShell ? favorite-apps);
+        mkJsonCheck "favorite-apps" {
+          nixosFavoriteApps = c.desktop.ojuny.pro.favoriteApps;
+          hmFavoriteApps = hm.desktop.ojuny.pro.favoriteApps;
+        };
     };
 }

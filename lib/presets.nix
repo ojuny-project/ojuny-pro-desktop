@@ -150,6 +150,7 @@ in
         panel-size = int32 40;
         stockgs-keep-top-panel = false;
         show-activities-button = false;
+        hide-overview-on-startup = true;
         panel-element-positions = panelElements false true;
       };
       "org/gnome/shell/extensions/arcmenu" = {
@@ -199,6 +200,7 @@ in
         show-mounts = true;
         dash-max-icon-size = int32 48;
         transparency-mode = "DEFAULT";
+        disable-overview-on-startup = true;
       };
       "org/gnome/shell/extensions/arcmenu" = {
         menu-layout = "runner";
